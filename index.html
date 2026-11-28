@@ -43,6 +43,7 @@ body.full .mascots svg{animation:dance .3s linear infinite}
 .burst.go{animation:burst .7s ease-out}
 @keyframes burst{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
 header{display:flex;align-items:center;gap:14px;padding:14px 18px;max-width:1000px;margin:0 auto}
+.strobeBtn{white-space:nowrap;margin-left:auto}
 .brand{font-weight:900;font-size:26px;letter-spacing:-1px;text-decoration:none;color:var(--fg)}
 nav{display:flex;gap:6px;overflow-x:auto;flex:1}
 nav a{white-space:nowrap;text-decoration:none;color:var(--fg);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
@@ -112,6 +113,7 @@ const KEY={'Start':['start','block','reaction','set position'],'Acceleration':['
 const SESSION_TYPES=['Speed','Blocks and starts','Speed endurance','Tempo','Weights','Race','Recovery'];
 const LS='herd-v1';
 let S=JSON.parse(localStorage.getItem(LS)||'null')||{setup:false,events:[],safe:true,theme:'dark',start:'dashboard',have:[],last:'',topics:{},items:[],cues:[],plans:{},times:[],sessions:[]};
+S.safe=true;
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -141,12 +143,13 @@ function suggest(text){const t=(text||'').toLowerCase();const evs=S.events.filte
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);return m&&m[1]}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)}
 function celebrate(msg){toast(msg);if(!S.safe){const b=$('#burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}}
-function applyLook(){document.documentElement.dataset.theme=(wz||S).theme;document.body.classList.toggle('full',!(wz||S).safe)}
+function applyLook(){document.documentElement.dataset.theme=(wz||S).theme;document.body.classList.toggle('full',!S.safe)}
 function modal(html){const m=$('#modal');m.innerHTML=html?'<div class="card">'+html+'</div>':'';m.classList.toggle('open',!!html)}
 let askCb=null;
 function ask(title,body,yes,cb){askCb=cb;modal(`<h3>${esc(title)}</h3><p>${esc(body)}</p><div class="row"><button class="pri" data-a="askYes">${esc(yes)}</button><button data-a="closeModal">Cancel</button></div>`)}
 const COW='<svg viewBox="0 0 100 120"><path d="M22 14l10 14M78 14L68 28" stroke="#f3d27a" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="84" rx="28" ry="26" fill="#fff" stroke="#1b0b30" stroke-width="3"/><circle cx="38" cy="92" r="7" fill="#1b0b30"/><circle cx="64" cy="76" r="5" fill="#1b0b30"/><rect x="34" y="104" width="9" height="14" rx="4" fill="#1b0b30"/><rect x="57" y="104" width="9" height="14" rx="4" fill="#1b0b30"/><ellipse cx="18" cy="38" rx="9" ry="5" fill="#fff" stroke="#1b0b30" stroke-width="3"/><ellipse cx="82" cy="38" rx="9" ry="5" fill="#fff" stroke="#1b0b30" stroke-width="3"/><circle cx="50" cy="42" r="24" fill="#fff" stroke="#1b0b30" stroke-width="3"/><path d="M60 22q12 2 12 14-10 2-12-14z" fill="#1b0b30"/><ellipse cx="50" cy="54" rx="15" ry="10" fill="#ff7ac8" stroke="#1b0b30" stroke-width="3"/><circle cx="44" cy="54" r="2.5" fill="#1b0b30"/><circle cx="56" cy="54" r="2.5" fill="#1b0b30"/><circle cx="39" cy="34" r="10" fill="#fff" stroke="#1b0b30" stroke-width="2.5"/><circle class="iris" cx="39" cy="34" r="6" fill="#ff0019"/><circle cx="39" cy="34" r="2.4" fill="#1b0b30"/><circle cx="61" cy="34" r="10" fill="#fff" stroke="#1b0b30" stroke-width="2.5"/><circle class="iris" cx="61" cy="34" r="6" fill="#ff0019"/><circle cx="61" cy="34" r="2.4" fill="#1b0b30"/></svg>';
 const SHEEP='<svg viewBox="0 0 100 120"><rect x="34" y="102" width="8" height="16" rx="4" fill="#2a1840"/><rect x="58" y="102" width="8" height="16" rx="4" fill="#2a1840"/><g fill="#fff" stroke="#1b0b30" stroke-width="3"><circle cx="32" cy="82" r="15"/><circle cx="68" cy="82" r="15"/><circle cx="50" cy="94" r="15"/><circle cx="50" cy="74" r="16"/></g><ellipse cx="24" cy="42" rx="8" ry="5" fill="#2a1840"/><ellipse cx="76" cy="42" rx="8" ry="5" fill="#2a1840"/><circle cx="50" cy="44" r="21" fill="#2a1840"/><g fill="#fff" stroke="#1b0b30" stroke-width="2.5"><circle cx="40" cy="24" r="8"/><circle cx="60" cy="24" r="8"/><circle cx="50" cy="18" r="9"/></g><circle cx="40" cy="40" r="10" fill="#fff" stroke="#1b0b30" stroke-width="2.5"/><circle class="iris" cx="40" cy="40" r="6" fill="#ff0019"/><circle cx="40" cy="40" r="2.4" fill="#1b0b30"/><circle cx="60" cy="40" r="10" fill="#fff" stroke="#1b0b30" stroke-width="2.5"/><circle class="iris" cx="60" cy="40" r="6" fill="#ff0019"/><circle cx="60" cy="40" r="2.4" fill="#1b0b30"/><path d="M42 54q8 7 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="52" r="3" fill="#ff7ac8"/><circle cx="65" cy="52" r="3" fill="#ff7ac8"/></svg>';
+const strobeBtn=()=>`<button class="sm strobeBtn ${S.safe?'':'on'}" data-a="strobe">Strobe mode: ${S.safe?'off':'ON'}</button>`;
 const mascots=()=>`<div class="mascots">${COW}${SHEEP}</div>`;
 
 // ---------- setup wizard ----------
@@ -154,11 +157,10 @@ function viewSetup(){
  const s=wz.step,groups=[...new Set(EV.map(e=>e.group))];
  const steps=[
  ()=>`<h1>Welcome to the <span class="grad">Herd</span>.</h1><p class="mut">Pick the events you compete in. Each one becomes a study tab.</p>${groups.map(g=>`<h3 style="margin-top:14px">${g}</h3><div class="row">${EV.filter(e=>e.group===g).map(e=>`<button class="sm ${wz.events.includes(e.id)?'on':''}" data-a="wzEv" data-id="${e.id}">${e.name}</button>`).join('')}</div>`).join('')}`,
- ()=>`<h1>Motion</h1><p class="mut">Safe motion keeps colours soft and movement slow, with nothing flashing.</p><div class="row"><button class="${wz.safe?'on':''}" data-a="wzSafe" data-v="1">Safe motion on</button><button class="${wz.safe?'':'on'}" data-a="wzSafe" data-v="0">Off: full experience</button></div><p class="mut">Off means pulsing lights, fast colour and hard dancing. You can change this any time in Settings.</p>`,
  ()=>`<h1>Theme</h1><div class="row"><button class="${wz.theme==='dark'?'on':''}" data-a="wzSet" data-k="theme" data-v="dark">Dark</button><button class="${wz.theme==='light'?'on':''}" data-a="wzSet" data-k="theme" data-v="light">Light</button></div>`,
  ()=>`<h1>Start screen</h1><p class="mut">What opens first each time?</p><div class="row">${[['dashboard','Dashboard'],['last','Last tab I was in'],['inbox','Inbox']].map(o=>`<button class="${wz.start===o[0]?'on':''}" data-a="wzSet" data-k="start" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`,
  ()=>`<h1>What do you already have?</h1><p class="mut">Pick any that apply. You can add it all from the Inbox once you are in.</p>${['Starting fresh','Saved links and videos','Notes and documents','Past times and results'].map(o=>`<label class="chk"><input type="checkbox" data-a="wzHave" data-v="${o}" ${wz.have.includes(o)?'checked':''}>${o}</label>`).join('')}`];
- return `<div class="card" style="max-width:640px;margin:20px auto">${mascots()}${steps[s]()}<div class="row" style="margin-top:20px">${s?'<button data-a="wzBack">Back</button>':''}<button class="pri" data-a="wzNext" ${s===0&&!wz.events.length?'disabled':''}>${s===4?'Open Herd':'Next'}</button><span class="mut">Step ${s+1} of 5</span></div></div>`;
+ return `<div class="card" style="max-width:640px;margin:20px auto">${mascots()}${steps[s]()}<div class="row" style="margin-top:20px">${s?'<button data-a="wzBack">Back</button>':''}<button class="pri" data-a="wzNext" ${s===0&&!wz.events.length?'disabled':''}>${s===3?'Open Herd':'Next'}</button><span class="mut">Step ${s+1} of 4</span></div></div>`;
 }
 
 // ---------- views ----------
@@ -218,7 +220,7 @@ function viewSettings(){
 // ---------- router ----------
 function route(){
  applyLook();
- if(!S.setup){if(!wz)wz={step:0,events:[],safe:true,theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',start:'dashboard',have:[]};applyLook();$('#hdr').innerHTML='<span class="brand">Herd</span>';$('#main').innerHTML=viewSetup();return}
+ if(!S.setup){if(!wz)wz={step:0,events:[],safe:true,theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',start:'dashboard',have:[]};applyLook();$('#hdr').innerHTML='<span class="brand" style="flex:1">Herd</span>'+strobeBtn();$('#main').innerHTML=viewSetup();return}
  let h=location.hash.slice(2);
  if(!h){h=S.start==='inbox'?'inbox':S.start==='last'&&S.last?S.last:'dashboard';history.replaceState(null,'','#/'+h)}
  const p=h.split('/');let html;
@@ -229,7 +231,7 @@ function route(){
  else{p[0]='dashboard';html=viewDash()}
  S.last=h;save();
  const ib=inboxItems().length;
- $('#hdr').innerHTML=`<a class="brand" href="#/dashboard">Herd</a><nav><a href="#/dashboard" class="${p[0]==='dashboard'?'on':''}">Home</a><a href="#/inbox" class="${p[0]==='inbox'?'on':''}">Inbox${ib?`<i>${ib}</i>`:''}</a>${S.events.map(e=>`<a href="#/e/${e}/library" class="${p[1]===e?'on':''}">${esc(evOf(e).name)}${newCount(e)?`<i>${newCount(e)}</i>`:''}</a>`).join('')}<a href="#/log" class="${p[0]==='log'?'on':''}">Log</a><a href="#/settings" class="${p[0]==='settings'?'on':''}">Settings</a></nav>`;
+ $('#hdr').innerHTML=`<a class="brand" href="#/dashboard">Herd</a><nav><a href="#/dashboard" class="${p[0]==='dashboard'?'on':''}">Home</a><a href="#/inbox" class="${p[0]==='inbox'?'on':''}">Inbox${ib?`<i>${ib}</i>`:''}</a>${S.events.map(e=>`<a href="#/e/${e}/library" class="${p[1]===e?'on':''}">${esc(evOf(e).name)}${newCount(e)?`<i>${newCount(e)}</i>`:''}</a>`).join('')}<a href="#/log" class="${p[0]==='log'?'on':''}">Log</a><a href="#/settings" class="${p[0]==='settings'?'on':''}">Settings</a></nav>${strobeBtn()}`;
  $('#main').innerHTML=html;hydrate();
 }
 const urls={};
@@ -244,7 +246,7 @@ const A={
  wzSet(d){wz[d.k]=d.v},
  wzHave(d,el){const i=wz.have.indexOf(d.v);el.checked?i<0&&wz.have.push(d.v):i>=0&&wz.have.splice(i,1);return true},
  wzBack(){wz.step--},
- wzNext(){if(wz.step<4){wz.step++;return}Object.assign(S,{setup:true,events:EV.filter(e=>wz.events.includes(e.id)).map(e=>e.id),safe:wz.safe,theme:wz.theme,start:wz.start,have:wz.have});S.events.forEach(ensureTopics);wz=null;save();location.hash='#/'+(S.start==='inbox'?'inbox':'dashboard')},
+ wzNext(){if(wz.step<3){wz.step++;return}Object.assign(S,{setup:true,events:EV.filter(e=>wz.events.includes(e.id)).map(e=>e.id),theme:wz.theme,start:wz.start,have:wz.have});S.events.forEach(ensureTopics);wz=null;save();location.hash='#/'+(S.start==='inbox'?'inbox':'dashboard')},
  askYes(){const cb=askCb;askCb=null;modal('');cb&&cb()},
  closeModal(){askCb=null;modal('');return true},
  status(d){const it=S.items.find(i=>i.id===d.id);it.status={new:'reviewed',reviewed:'revisit',revisit:'new'}[it.status]},
@@ -260,6 +262,7 @@ const A={
  delSession(d){S.sessions=S.sessions.filter(s=>s.id!==d.id)},
  setEv(d){const i=S.events.indexOf(d.id);if(i<0){S.events=EV.filter(e=>S.events.includes(e.id)||e.id===d.id).map(e=>e.id);ensureTopics(d.id)}else if(S.events.length>1)S.events.splice(i,1);else toast('Keep at least one event')},
  set(d){S[d.k]=d.v},
+ strobe(){if(!S.safe){S.safe=true;return}return A.safe({v:'0'})},
  safe(d){if(d.v==='1')S.safe=true;else{ask('Flashing lights warning','The full experience contains flashing lights, pulsing colour and fast motion that may trigger seizures in people with photosensitive epilepsy. Only turn it on if that is safe for you.','Turn it on',()=>{S.safe=false;save();route()});return true}},
  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='herd-backup-'+today()+'.json';a.click();return true},
  reset(){ask('Erase everything?','All events, items, times and sessions on this device will be deleted. This cannot be undone.','Erase',()=>{localStorage.removeItem(LS);indexedDB.deleteDatabase('herd-files');location.hash='';location.reload()});return true}
